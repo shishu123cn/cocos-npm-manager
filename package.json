@@ -1,0 +1,77 @@
+{
+  "name": "cocos-npm-manager",
+  "version": "1.0.0",
+  "description": "NPM Extension Manager - Cocos Creator extension management tool for private npm registries",
+  "main": "./src/main.js",
+  "author": "",
+  "package_version": 2,
+  "editor": ">=3.8.2",
+  "contributions": {
+    "menu": [
+      {
+        "path": "i18n:menu.extension/i18n:cocos-npm-manager.name",
+        "label": "i18n:cocos-npm-manager.menu.open",
+        "message": "open-panel"
+      }
+    ],
+    "messages": {
+      "open-panel": {
+        "methods": ["openPanel"]
+      },
+      "search-packages": {
+        "methods": ["searchPackages"]
+      },
+      "list-all-packages": {
+        "methods": ["listAllPackages"]
+      },
+      "get-package-info": {
+        "methods": ["getPackageInfo"]
+      },
+      "get-changelog": {
+        "methods": ["getChangelog"]
+      },
+      "install-package": {
+        "methods": ["installPackage"]
+      },
+      "start-install-job": {
+        "methods": ["startInstallJob"]
+      },
+      "get-install-job": {
+        "methods": ["getInstallJob"]
+      },
+      "uninstall-package": {
+        "methods": ["uninstallPackage"]
+      },
+      "update-package": {
+        "methods": ["updatePackage"]
+      },
+      "start-update-job": {
+        "methods": ["startUpdateJob"]
+      },
+      "get-installed": {
+        "methods": ["getInstalled"]
+      },
+      "scan-local-extensions": {
+        "methods": ["scanLocalExtensions"]
+      },
+      "check-updates": {
+        "methods": ["checkUpdates"]
+      },
+      "get-config": {
+        "methods": ["getConfig"]
+      },
+      "save-registry": {
+        "methods": ["saveRegistry"]
+      },
+      "save-auth": {
+        "methods": ["saveAuth"]
+      },
+      "adopt-package": {
+        "methods": ["adoptPackage"]
+      },
+      "restore-packages": {
+        "methods": ["restorePackages"]
+      }
+    }
+  }
+}
