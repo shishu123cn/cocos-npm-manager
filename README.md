@@ -8,7 +8,7 @@
 
 ## 简介
 
-**Cocos NPM 扩展包管理器**是一款面向团队的 Cocos Creator 编辑器扩展。它将私有 npm Registry（Nexus、Verdaccio 等）中的扩展包以可视化方式呈现在编辑器面板中，支持一键浏览、安装、更新、卸载，并通过配置文件实现团队间扩展环境的快速同步还原。
+**Cocos NPM 扩展包管理器**是一款面向团队的 Cocos Creator 编辑器扩展。它将私有 npm Repository（Nexus、Verdaccio 等）中的扩展包以可视化方式呈现在编辑器面板中，支持一键浏览、安装、更新、卸载，并通过配置文件实现团队间扩展环境的快速同步还原。
 
 无需切换终端，无需记忆命令，编辑器内完成全部扩展管理工作。
 
@@ -18,7 +18,7 @@
 
 ### 📦 浏览与安装
 
-从私有 npm Registry 拉取全部可用扩展，以卡片形式展示包名、版本、描述和开发者信息。支持实时关键词搜索（防抖过滤），任意版本一键安装。
+从私有 npm Repository 拉取全部可用扩展，以卡片形式展示包名、版本、描述和开发者信息。支持实时关键词搜索（防抖过滤），任意版本一键安装。
 
 ![浏览界面截图](./doc/1.png)
 
@@ -38,11 +38,11 @@
 
 ### 🔑 私有仓库认证
 
-支持 HTTP Basic Auth，在设置面板填入 Base64 编码的认证串即可访问需要鉴权的私有 Registry。
+支持 HTTP Basic Auth，在设置面板填入 Base64 编码的认证串即可访问需要鉴权的私有 Repository。
 
-### 🗂️ 多 Registry 支持
+### 🗂️ 多 Repository 支持
 
-可配置多个 npm Registry，管理器会并行查询所有 Registry 并合并结果展示，满足多仓库管理需求。
+可配置多个 npm Repository，管理器会并行查询所有 Repository 并合并结果展示，满足多仓库管理需求。
 
 ### 🌍 中英文界面
 
@@ -58,7 +58,7 @@
 |------|------------|
 | 私有扩展包分发 | 无需手动 `npm install`，编辑器内统一分发 |
 | 多人团队同步扩展版本 | 通过配置文件 + 一键还原，确保全团队版本一致 |
-| 内网离线环境 | 支持 HTTP 协议及自定义 Registry 地址，适配内网部署 |
+| 内网离线环境 | 支持 HTTP 协议及自定义 Repository 地址，适配内网部署 |
 | 扩展版本管理 | 快速在多个版本间切换，方便回退测试 |
 
 ---
@@ -77,9 +77,9 @@
 
 重启编辑器，菜单栏出现 **扩展 → NPM 扩展包管理器 → 打开扩展包管理器**。
 
-### 2. 配置 Registry
+### 2. 配置 Repository
 
-点击面板右下角 ⚙️ 图标打开设置面板，填写私有 Registry 地址（及 Auth 认证串）后保存。
+点击面板右下角 ⚙️ 图标打开设置面板，填写私有 Repository 地址（及 Auth 认证串）后保存。
 
 **示例配置：**
 
@@ -129,7 +129,7 @@
 |------|------|
 | Cocos Creator | ≥ 3.8.2 |
 | 操作系统 | Windows / macOS |
-| 网络 | 可访问私有 npm Registry |
+| 网络 | 可访问私有 npm Repository |
 
 > 扩展依赖 Cocos Creator 内置 Node.js 环境，无需额外安装依赖。
 
@@ -137,17 +137,17 @@
 
 ## 常见问题
 
-**Q：支持哪些私有 npm Registry？**  
-A：兼容所有标准 npm Registry 协议，经过验证的包括 Sonatype Nexus、Verdaccio、npm-proxy。
+**Q：支持哪些私有 npm Repository？**  
+A：兼容所有标准 npm Repository 协议，经过验证的包括 Sonatype Nexus、Verdaccio、npm-proxy。
 
 **Q：Auth 认证串如何生成？**  
 A：在终端运行 `echo -n "username:password" | base64`，将输出结果填入 Auth 输入框。
 
 **Q：安装失败显示超时怎么办？**  
-A：检查 Registry 地址是否可达，以及 Auth 认证是否正确。也可通过日志弹窗（面板右下角日志图标）查看详细错误信息。
+A：检查 Repository 地址是否可达，以及 Auth 认证是否正确。也可通过日志弹窗（面板右下角日志图标）查看详细错误信息。
 
 **Q：能否同时管理多个公司仓库？**  
-A：支持。在设置面板中添加多个 Registry 配置，管理器会并行查询并合并显示结果。
+A：支持。在设置面板中添加多个 Repository 配置，管理器会并行查询并合并显示结果。
 
 ---
 
