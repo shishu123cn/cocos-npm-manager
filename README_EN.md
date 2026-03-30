@@ -2,13 +2,13 @@
 
 [中文](./README.md) | English
 
-> Browse, install, update, and sync Cocos Creator extensions from your private npm registry — all without leaving the editor.
+> Browse, install, update, and sync Cocos Creator extensions from your private npm repository — all without leaving the editor.
 
 ---
 
 ## Overview
 
-**Cocos NPM Extension Manager** is a Cocos Creator editor extension designed for teams that host their in-house extensions on a private npm registry (Nexus, Verdaccio, etc.). It brings a familiar "store-like" experience directly into the editor: browse your registry catalog, install any version with one click, track updates, and let teammates restore the full extension environment in seconds via a shared config file.
+**Cocos NPM Extension Manager** is a Cocos Creator editor extension designed for teams that host their in-house extensions on a private npm repository (Nexus, Verdaccio, etc.). It brings a familiar "store-like" experience directly into the editor: browse your repository catalog, install any version with one click, track updates, and let teammates restore the full extension environment in seconds via a shared config file.
 
 No terminals. No manual `npm install`. No version mismatch headaches.
 
@@ -18,7 +18,7 @@ No terminals. No manual `npm install`. No version mismatch headaches.
 
 ### 📦 Browse & Install
 
-Fetches all available packages from your private registry and displays them as cards with name, version, description, and author. Real-time keyword search (debounced) lets you quickly find what you need. Select any version from the drop-down and click **Install**.
+Fetches all available packages from your private repository and displays them as cards with name, version, description, and author. Real-time keyword search (debounced) lets you quickly find what you need. Select any version from the drop-down and click **Install**.
 
 ![Browse tab screenshot](./doc/1.png)
 
@@ -35,7 +35,7 @@ Each extension card has a version selector. You can install any historical versi
 
 ### ✅ Update Checker
 
-The **Updates** tab compares each installed extension's local version against the latest version in the registry and lists only packages with a newer release available. Supports updating individually or all at once.
+The **Updates** tab compares each installed extension's local version against the latest version in the repository and lists only packages with a newer release available. Supports updating individually or all at once.
 
 ![Updates tab screenshot](./doc/2.png)
 
@@ -43,13 +43,13 @@ The **Updates** tab compares each installed extension's local version against th
 
 Every install/uninstall action is written to `cocos-npm-config.json` in your project root. Commit this file to Git and any team member can click **Restore All** to automatically reinstall the exact same set of extensions at the correct versions.
 
-### 🔑 Private Registry Authentication
+### 🔑 Private Repository Authentication
 
-Supports HTTP Basic Auth. Enter the Base64-encoded credential string in the Settings panel and the manager will include it in all requests to your secured registry.
+Supports HTTP Basic Auth. Enter the Base64-encoded credential string in the Settings panel and the manager will include it in all requests to your secured repository.
 
-### 🗂️ Multi-Registry Support
+### 🗂️ Multi-Repository Support
 
-Configure multiple npm registries simultaneously. The manager queries all of them in parallel and merges the results, making cross-registry management seamless.
+Configure multiple npm registries simultaneously. The manager queries all of them in parallel and merges the results, making cross-repository management seamless.
 
 ### 🌍 Bilingual Interface
 
@@ -65,7 +65,7 @@ Built-in Chinese 🇨🇳 / English 🇺🇸 language support. Switch languages 
 |----------|---------------|
 | Distributing in-house extensions | No manual `npm install`; distribute from the editor itself |
 | Keeping the whole team in sync | Config file + Restore All ensures every member runs the same versions |
-| Air-gapped / intranet environments | Supports HTTP and fully custom registry URLs |
+| Air-gapped / intranet environments | Supports HTTP and fully custom repository URLs |
 | Extension version testing | Quickly switch between versions to test compatibility |
 
 ---
@@ -84,9 +84,9 @@ Copy the extension folder into your Cocos Creator project's `extensions/` direct
 
 Restart the editor. You will find **Extensions → NPM Extension Manager → Open** in the menu bar.
 
-### 2. Configure Your Registry
+### 2. Configure Your repository
 
-Click the ⚙️ icon in the panel footer to open the Settings panel. Enter your registry URL and Auth string, then click **Save**.
+Click the ⚙️ icon in the panel footer to open the Settings panel. Enter your repository URL and Auth string, then click **Save**.
 
 **Example configuration:**
 
@@ -138,7 +138,7 @@ Click **Changelog** on any extension card to open a modal showing the full versi
 |-------------|-------|
 | Cocos Creator | ≥ 3.8.2 |
 | Operating System | Windows / macOS |
-| Network | Access to your private npm registry |
+| Network | Access to your private npm repository |
 
 > The extension uses Cocos Creator's built-in Node.js runtime — no additional dependencies required.
 
@@ -147,16 +147,16 @@ Click **Changelog** on any extension card to open a modal showing the full versi
 ## FAQ
 
 **Q: Which private npm registries are supported?**  
-A: Any npm-protocol-compatible registry. Verified with Sonatype Nexus, Verdaccio, and npm-proxy.
+A: Any npm-protocol-compatible repository. Verified with Sonatype Nexus, Verdaccio, and npm-proxy.
 
 **Q: How do I create the Base64 auth string?**  
 A: Run `echo -n "username:password" | base64` in your terminal and paste the output into the Auth field in Settings.
 
 **Q: What should I check when an install fails or times out?**  
-A: Verify the registry URL is reachable and the auth credentials are correct. Click the log icon in the panel footer to view detailed error output.
+A: Verify the repository URL is reachable and the auth credentials are correct. Click the log icon in the panel footer to view detailed error output.
 
 **Q: Can I manage extensions from multiple registries at the same time?**  
-A: Yes. Add multiple registry entries in the Settings panel. The manager queries all of them in parallel and merges the results.
+A: Yes. Add multiple repository entries in the Settings panel. The manager queries all of them in parallel and merges the results.
 
 **Q: Is the auth credential stored securely?**  
 A: The credential is stored as a Base64 string in `cocos-npm-config.json`. Base64 is encoding, not encryption. Avoid committing real credentials to public repositories; consider using environment-specific config files for sensitive projects.
